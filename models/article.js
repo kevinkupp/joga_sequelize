@@ -12,9 +12,13 @@ module.exports = (sequelize, DataTypes) => {
     static associate(models) {
       this.belongsTo(models.Author, {
         foreignKey: {
-          name: 'author_id',
+          name: 'AuthorId',
           field: 'author_id'
         }
+      })
+      this.belongsToMany(models.Tag, {
+        foreignKey: 'articleId',
+        through: 'ArticleTags',
       })
     }
   }
